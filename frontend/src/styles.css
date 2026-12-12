@@ -1,0 +1,566 @@
+:root {
+  --page-bg: #f4f6f9;
+  --text-main: #303133;
+  --text-sub: #909399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* 顶部栏 */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.app-header__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark,
+.login-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #409eff;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand h1 {
+  margin: 0 0 3px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.brand p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* 消息通知 */
+.message-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  background: #fff;
+  color: #606266;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.message-trigger:hover {
+  border-color: #409eff;
+  color: #409eff;
+}
+
+.message-icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.message-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #f56c6c;
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.message-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.message-body {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.message-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ebeef5;
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.message-item:hover {
+  border-color: #c6e2ff;
+  background: #f5faff;
+}
+
+.message-item.is-unread {
+  background: #f0f7ff;
+  border-color: #d9ecff;
+}
+
+.message-content {
+  font-size: 13px;
+  color: #303133;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.message-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #909399;
+}
+
+.message-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f56c6c;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  line-height: 1.4;
+}
+
+.user-meta strong {
+  font-size: 14px;
+}
+
+.user-meta span {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+/* 页面主体 */
+.page-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+
+.section-card {
+  margin-bottom: 20px;
+  border: 1px solid #ebeef5;
+  border-radius: 12px;
+}
+
+.section-card .el-card__header {
+  padding: 18px 22px;
+}
+
+.section-card .el-card__body {
+  padding: 22px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card-heading h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.card-heading p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.status-filter {
+  width: 140px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.reason-text {
+  color: #f56c6c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.inline-alert {
+  margin-bottom: 16px;
+  border-radius: 10px;
+}
+
+/* 管理员看板：统计卡片 */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: #f7f9fc;
+  border-radius: 10px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stat-warning {
+  color: #e6a23c;
+}
+
+.stat-success {
+  color: #67c23a;
+}
+
+.stat-danger {
+  color: #f56c6c;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.progress-label {
+  font-size: 13px;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.progress-bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.muted {
+  color: #c0c4cc;
+}
+
+/* 登录页 */
+.login-page {
+  min-height: 100vh;
+  padding: 32px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--page-bg);
+}
+
+.login-brand {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.login-logo {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 14px;
+  font-size: 20px;
+}
+
+.login-brand h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.login-brand p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  border: 1px solid #ebeef5;
+  border-radius: 14px;
+}
+
+.login-card .el-card__body {
+  padding: 26px 28px 24px;
+}
+
+.login-card h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.login-tip {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.login-public-link {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.tab-badge {
+  margin-left: 6px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.keyword-input {
+  width: 220px;
+}
+
+.pagination-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.history-body {
+  min-height: 80px;
+}
+
+.history-action {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.history-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.history-note {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  background: #f7f9fc;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #606266;
+  line-height: 1.5;
+}
+
+/* 管理员看板：ECharts 图表容器 */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.chart-block {
+  min-width: 0;
+}
+
+.chart-title {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.echart {
+  width: 100%;
+}
+
+/* 附件上传 */
+.attachment-upload {
+  width: 100%;
+}
+
+.attachment-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.attachment-name {
+  font-size: 13px;
+  color: #606266;
+}
+
+.attachment-tip {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.5;
+}
+
+.demo-accounts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.demo-account {
+  padding: 9px 8px;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  background: #fff;
+  color: #606266;
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.demo-account:hover {
+  border-color: #409eff;
+  background: #ecf5ff;
+  color: #409eff;
+}
+
+.dialog-tip {
+  margin: 0 0 12px;
+  color: #606266;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .app-header__inner {
+    padding: 12px 14px;
+  }
+
+  .brand p,
+  .user-meta {
+    display: none;
+  }
+
+  .page-container {
+    padding: 16px 12px 40px;
+  }
+
+  .section-card .el-card__header,
+  .section-card .el-card__body {
+    padding: 16px;
+  }
+
+  .card-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .heading-actions {
+    justify-content: space-between;
+  }
+
+  .login-card .el-card__body {
+    padding: 22px 20px;
+  }
+
+  .demo-accounts {
+    grid-template-columns: 1fr;
+  }
+}
