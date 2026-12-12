@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: campus-club-approval
+  servlet:
+    multipart:
+      # 附件最大 10MB，请求体留一点余量
+      max-file-size: 10MB
+      max-request-size: 12MB
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 默认连接本机 campus_club 库；可用环境变量覆盖，避免把密码写死在代码里
+    url: "${DB_URL:jdbc:mysql://localhost:3306/campus_club?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}"
+    username: "${DB_USERNAME:root}"
+    password: "${DB_PASSWORD:123456}"
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 附件保存目录：默认是后端工作目录下的 uploads（即 backend/uploads），可用环境变量 UPLOAD_DIR 覆盖
+app:
+  upload:
+    dir: "${UPLOAD_DIR:uploads}"
+  # 超时提醒 / 升级（单位：分钟）
+  # 正式配置：48 小时催办、72 小时升级、每分钟扫描一次。
+  # 如需临时演示，可用环境变量覆盖（例如 TIMEOUT_REMIND_MINUTES=2、TIMEOUT_ESCALATE_MINUTES=3、TIMEOUT_SCAN_INTERVAL_MS=10000）。
+  timeout:
+    enabled: "${TIMEOUT_ENABLED:true}"
+    remind-minutes: "${TIMEOUT_REMIND_MINUTES:2880}"
+    escalate-minutes: "${TIMEOUT_ESCALATE_MINUTES:4320}"
+    scan-interval-ms: "${TIMEOUT_SCAN_INTERVAL_MS:60000}"
+    initial-delay-ms: "${TIMEOUT_INITIAL_DELAY_MS:15000}"
+
+logging:
+  level:
+    root: info
+    com.example.club: info
